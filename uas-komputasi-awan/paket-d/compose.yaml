@@ -1,0 +1,21 @@
+name: kelompok4d
+services:
+  cloud:
+    image: nextcloud:apache
+    restart: unless-stopped
+    ports:
+      - "100.102.57.102:8080:80"
+    volumes:
+      - data:/var/www/html
+    environment:
+      SQLITE_DATABASE: kampus
+      NEXTCLOUD_ADMIN_USER: admin_k4
+      NEXTCLOUD_ADMIN_PASSWORD_FILE: /run/secrets/admin
+      NEXTCLOUD_TRUSTED_DOMAINS: "100.102.57.102"
+      OVERWRITECLIURL: "http://100.102.57.102:8080"
+    secrets: [admin]
+volumes:
+  data:
+secrets:
+  admin:
+    file: /root/.config/lms-k4/admin

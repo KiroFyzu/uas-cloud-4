@@ -1,0 +1,6 @@
+Modul 01 — Penyimpanan persisten
+Tujuan praktikum: membedakan siklus hidup container dan volume.
+Unduh modul ini dan tulis jawaban dalam berkas NIM.txt.
+1. Mengapa volume diperlukan ketika container Nextcloud diganti?
+2. Apa perbedaan izin baca dan file drop?
+Kirim jawaban melalui Pengumpulan_Tugas.

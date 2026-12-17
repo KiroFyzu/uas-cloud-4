@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+vendor
+public/build
+storage/logs/*.log
+database/data/*.sqlite
+.env
+README.md
+Kelompok*.md

@@ -1,0 +1,41 @@
+# Deploy dengan: docker stack deploy -c docker-stack.yml lms-stack
+# Scale test: docker service scale lms-stack_app=1  ->  lms-stack_app=3  ->  lms-stack_app=5
+services:
+  app:
+    image: lms-kampus:v1
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_NAME: "LMS Kampus Scalable"
+      APP_ENV: production
+      APP_URL: "${APP_URL:?set APP_URL}"
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      APP_DEBUG: "false"
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/data/database.sqlite
+      SESSION_DRIVER: cookie
+      NEXTCLOUD_URL: "${NEXTCLOUD_URL:?required}"
+      NEXTCLOUD_MATERI_URL: "${NEXTCLOUD_MATERI_URL:?required}"
+      NEXTCLOUD_TUGAS_URL: "${NEXTCLOUD_TUGAS_URL:?required}"
+    deploy:
+      replicas: 3
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+    networks:
+      - lms-net
+
+    secrets:
+      - lms_key
+secrets:
+  lms_key:
+    external: true
+networks:
+  lms-net:
+    external: true

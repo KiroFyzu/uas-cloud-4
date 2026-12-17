@@ -1,0 +1,13 @@
+200 6d47eb272dc9
+200 81df57cb327f
+200 daa454ab3964
+200 6d47eb272dc9
+200 81df57cb327f
+200 daa454ab3964
+200 6d47eb272dc9
+200 81df57cb327f
+200 daa454ab3964
+Materi_Kuliah 200 True
+Pengumpulan_Tugas 200 True
+/api/health dict_keys(['service', 'status', 'replica', 'nextcloud_url', 'timestamp'])
+/api/courses dict_keys(['service', 'replica', 'count', 'courses'])
